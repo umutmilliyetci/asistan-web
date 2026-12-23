@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.asistantemizlik.com/sitemap.xml
