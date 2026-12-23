@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bursa Nilüfer Temizlik Firması | Asistan Temizlik</title>
     <meta name="description" content="Bursa Nilüfer'de Güneş Paneli (GES) Temizliği, Ofis Temizliği, Kurumsal Tekstil Yıkama ile Bireysel Ütü, Ev Temizliği, Halı, Koltuk ve Kuru Temizleme hizmetleri tek adreste.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/asistan-utilities.css">
+    <link rel="stylesheet" href="/asistan-fonts.css">
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
         @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
@@ -34,6 +34,54 @@
 .reference-card span{display:block;font:600 12px/1.3 system-ui,sans-serif;color:#52616c;padding:8px 2px 4px}
 @media(max-width:850px){.reference-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.reference-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ref-logo{height:100px}}
+</style><style>
+/* Mobile portal layout: desktop presentation retained. */
+.portal-header-row,.portal-brand,.portal-actions{min-width:0}
+.portal-actions > *{max-width:100%}
+#ges-form,#ges-form form,#ges-form form > div,#ges-form input,#ges-form select{min-width:0;max-width:100%}
+#ges-form,#ges-projeler,#tekstil-secici,#ges-referans-baslik{scroll-margin-top:125px}
+#ges-form input,#ges-form select,#portal-kurumsal input:not([type="file"]),#portal-kurumsal select{box-sizing:border-box}
+@media(max-width:1023px){
+ #portal-bireysel .portal-header{position:sticky;top:0}
+ #portal-bireysel .portal-header-row{height:auto;display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:10px 14px}
+ #portal-bireysel .portal-brand{align-items:center}
+ #portal-bireysel .portal-brand > span{font-size:10px;line-height:1.3;text-align:center;white-space:normal}
+ #portal-bireysel .portal-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+ #portal-bireysel .portal-actions > :not(.hidden){min-height:40px;min-width:0;padding:7px 5px;font-size:11px;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal}
+ #portal-bireysel .portal-actions > a{grid-column:auto}
+ #portal-bireysel > main{padding-top:16px}
+ #portal-bireysel #floatingCartBox{left:12px;right:12px;bottom:12px;gap:10px;padding:10px;justify-content:space-between}
+ #portal-bireysel #floatingCartBox > div{min-width:0}
+ #portal-bireysel #floatingCartBox > div:first-child{flex-shrink:0}
+ #portal-bireysel #floatingCartBox > button{padding:9px 10px;min-height:42px}
+}
+@media(max-width:900px){
+ #portal-kurumsal .portal-header{position:sticky;top:0}
+ #portal-kurumsal .portal-header-row{height:auto;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px}
+ #portal-kurumsal .portal-brand{align-items:center}
+ #portal-kurumsal .portal-brand > span{font-size:10px;line-height:1.3;text-align:center;white-space:normal}
+ #portal-kurumsal .portal-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+ #portal-kurumsal .portal-actions > :not([href^="tel:"]){display:flex;align-items:center;justify-content:center;min-height:42px;min-width:0;padding:8px 10px;line-height:1.25;text-align:center;font-size:12px;white-space:normal}
+ #portal-kurumsal .portal-actions > [href^="tel:"]{display:none}
+ #portal-kurumsal > main{padding-top:16px}
+ #ges-form input,#ges-form select,#portal-kurumsal input:not([type="file"]),#portal-kurumsal select{font-size:16px;line-height:1.35;padding-left:10px;padding-right:10px}
+ #portal-kurumsal [id^="mobCorpTab-"],#portal-bireysel [id^="mobTab-"]{min-height:40px}
+ #portal-kurumsal #ges-form{padding:20px}
+}
+@media(max-width:520px){
+ #portal-kurumsal .portal-brand > div > span{font-size:21px}
+ #portal-kurumsal .portal-brand > div > span:last-child{font-size:10px}
+ #portal-kurumsal #ges-form .grid.grid-cols-2{grid-template-columns:1fr}
+ #portal-kurumsal #ges-form .flex.items-center.justify-between{gap:10px;flex-wrap:wrap}
+ #portal-kurumsal .group > .absolute.bottom-4{flex-wrap:wrap;gap:8px;padding:10px;left:8px;right:8px;bottom:8px}
+ #portal-kurumsal .group > .absolute.bottom-4 a{min-height:36px}
+ #portal-bireysel #standardRoomStage > div{min-width:0}
+ #carpetDrawer > div,#homeCleanDrawer > div,#serviceDrawer > div{padding:16px;gap:16px}
+ #srvItemsList button{padding-left:9px;padding-right:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style></head>
 <body class="bg-white text-[#3A4146] antialiased overflow-x-hidden select-none">
 
@@ -159,9 +207,9 @@
     <div id="portal-kurumsal" class="hidden min-h-screen bg-white text-[#3A4146]">
         
         <!-- Kurumsal Üst Bar -->
-        <header class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-            <div class="max-w-[1480px] mx-auto px-4 lg:px-6 h-20 flex items-center justify-between gap-3">
-                <div onclick="goToGateway()" class="flex flex-col cursor-pointer shrink-0">
+        <header class="portal-header fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+            <div class="max-w-[1480px] mx-auto px-4 lg:px-6 portal-header-row h-20 flex items-center justify-between gap-3">
+                <div onclick="goToGateway()" class="portal-brand flex flex-col cursor-pointer shrink-0">
                     <div class="flex items-center">
                         <span class="text-2xl font-extrabold tracking-tight text-[#3A4146]">as</span>
                         <span class="text-2xl font-extrabold tracking-tight text-[#1E9CB4]">i</span>
@@ -188,7 +236,7 @@
                     </button>
                 </div>
 
-                <div class="flex items-center gap-2">
+                <div class="portal-actions flex items-center gap-2">
                     <button onclick="enterPortal('bireysel')" class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-[#3A4146] border border-slate-200 transition">
                         🏠 Bireysel'e Geç
                     </button>
@@ -232,7 +280,7 @@
                         </div>
 
                         <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-md group">
-                            <img src="Güneş Panellerinde Profesyonel Temizlik (1).png" onerror="this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80'" alt="Asistan Temizlik Güneş Panellerinde Profesyonel Temizlik" class="w-full h-72 lg:h-80 object-cover group-hover:scale-105 transition duration-700">
+                            <img loading="lazy" decoding="async" src="/ges-hero.webp" srcset="/ges-hero-mobile.webp 960w, /ges-hero.webp 1440w" sizes="(max-width: 1023px) 100vw, 60vw" fetchpriority="high" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80'" alt="Asistan Temizlik Güneş Panellerinde Profesyonel Temizlik" class="w-full h-72 lg:h-80 object-cover group-hover:scale-105 transition duration-700">
                             <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-xl border border-slate-200 flex items-center justify-between shadow-lg">
                                 <div>
                                     <span class="text-[10px] font-extrabold uppercase text-[#1E9CB4] block">SAHA OPERASYON STANDARDI</span>
@@ -255,7 +303,7 @@
 
                             <form onsubmit="submitGesForm(event)" class="space-y-3.5">
                                 <div>
-                                    <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Santral Tipi</label>
+                                    <label for="gesSantralTipi" class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Santral Tipi</label>
                                     <select id="gesSantralTipi" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-[#3A4146] focus:outline-none focus:border-[#1E9CB4]">
                                         <option value="Santral Bölgesi Çatı">Santral Bölgesi Çatı</option>
                                         <option value="Santral Bölgesi Arazi">Santral Bölgesi Arazi</option>
@@ -266,20 +314,20 @@
                                 </div>
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
-                                        <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Kurulu Güç (kW)</label>
+                                        <label for="gesKuruluGuc" class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Kurulu Güç (kW)</label>
                                         <input type="number" id="gesKuruluGuc" required min="1" step="any" placeholder="Örn: 500" oninput="calcGesLoss()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-[#3A4146] focus:outline-none focus:border-[#1E9CB4]">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Enerji Birim Fiyatı (kWh TL)</label>
+                                        <label for="gesBirimFiyat" class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Enerji Birim Fiyatı (kWh TL)</label>
                                         <input type="number" id="gesBirimFiyat" required min="0.1" step="any" placeholder="Örn: 4.50" oninput="calcGesLoss()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-[#3A4146] focus:outline-none focus:border-[#1E9CB4]">
                                     </div>
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Santral Bina Üstü İse Kaçıncı Katta?</label>
+                                    <label for="gesKatBilgisi" class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Santral Bina Üstü İse Kaçıncı Katta?</label>
                                     <input type="text" id="gesKatBilgisi" placeholder="Örn: 3. Kat / Fabrika Çatısı (Arazi ise boş bırakın)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-[#3A4146] focus:outline-none focus:border-[#1E9CB4]">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Firma / Proje Adı & Lokasyon</label>
+                                    <label for="gesFirmaNot" class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Firma / Proje Adı & Lokasyon</label>
                                     <input type="text" id="gesFirmaNot" placeholder="Örn: Nilüfer OSB / Bursa" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-[#3A4146] focus:outline-none focus:border-[#1E9CB4]">
                                 </div>
                                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center justify-between">
@@ -287,7 +335,7 @@
                                         <span class="text-[10px] font-extrabold uppercase text-[#1E9CB4] block">Tahmini Yıllık Kirlilik Kaybı (%15 Baz)</span>
                                         <span class="text-[11px] text-slate-500">Düzenli yıkama ile kurtarabileceğiniz tutar</span>
                                     </div>
-                                    <span id="gesLossEstimate" class="text-lg font-extrabold text-[#F35A22]">Veri Giriniz</span>
+                                    <span id="gesLossEstimate" aria-live="polite" class="text-lg font-extrabold text-[#F35A22]">Veri Giriniz</span>
                                 </div>
                                 <button type="submit" class="w-full bg-[#F35A22] hover:bg-orange-600 text-white py-4 rounded-2xl font-extrabold text-xs shadow-lg transition flex items-center justify-center gap-2">
                                     <span>💬 Verileri Gönder & Uzman Teklifi Al</span>
@@ -312,7 +360,7 @@
 
                 <section class="bg-slate-50 rounded-[32px] border border-slate-200 p-6 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-6 rounded-2xl overflow-hidden shadow-lg border border-slate-200">
-                        <img src="Güneş Panellerinde Profesyonel Temizlik.png" onerror="this.src='https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=80'" alt="Asistan Temizlik Saf Su Panel Yıkama Teknolojisi" class="w-full h-80 lg:h-96 object-cover">
+                        <img loading="lazy" decoding="async" src="/ges-saf-su.webp" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=80'" alt="Asistan Temizlik Saf Su Panel Yıkama Teknolojisi" class="w-full h-80 lg:h-96 object-cover">
                     </div>
                     <div class="lg:col-span-6 space-y-5">
                         <span class="px-3.5 py-1.5 rounded-full bg-white border border-cyan-200 text-[#1E9CB4] text-xs font-extrabold uppercase">💧 SIFIR KİMYASAL • SIFIR KİREÇ LEKESİ</span>
@@ -332,24 +380,24 @@
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div class="bg-white rounded-[28px] border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
-                            <div class="relative h-64 overflow-hidden"><img src="Arazi-Gunes-Panel.png" onerror="this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80'" alt="Arazi Tipi GES Temizliği" class="w-full h-full object-cover"><span class="absolute top-4 left-4 bg-white/95 text-[#1E9CB4] px-3 py-1 rounded-full text-[11px] font-extrabold shadow">MW ÖLÇEKLİ SANTRALLER</span></div>
+                            <div class="relative h-64 overflow-hidden"><img loading="lazy" decoding="async" src="/ges-arazi.webp" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80'" alt="Arazi Tipi GES Temizliği" class="w-full h-full object-cover"><span class="absolute top-4 left-4 bg-white/95 text-[#1E9CB4] px-3 py-1 rounded-full text-[11px] font-extrabold shadow">MW ÖLÇEKLİ SANTRALLER</span></div>
                             <div class="p-7 space-y-3 flex-1 flex flex-col justify-between"><div><h3 class="text-xl font-extrabold text-[#3A4146]">1. Arazi Tipi GES Projeleri Temizliği</h3><p class="text-xs text-slate-600 mt-2 leading-relaxed">Büyük ölçekli güneş tarlalarında mobil saf su tankerlerimiz ve yüksek metrajlı yıkama sistemlerimizle kesintisiz saha temizliği.</p></div><div class="pt-3 border-t flex justify-between text-xs font-bold text-[#1E9CB4]"><span>✓ Mobil Su & Jeneratör</span><a href="#ges-form" class="text-[#F35A22]">Teklif İste →</a></div></div>
                         </div>
                         <div class="bg-white rounded-[28px] border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
-                            <div class="relative h-64 overflow-hidden"><img src="OSB-gunes-panel.png" onerror="this.src='https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=900&q=80'" alt="OSB Fabrika Çatı GES" class="w-full h-full object-cover"><span class="absolute top-4 left-4 bg-white/95 text-[#F35A22] px-3 py-1 rounded-full text-[11px] font-extrabold shadow">OSB & SANAYİ TESİSLERİ</span></div>
+                            <div class="relative h-64 overflow-hidden"><img loading="lazy" decoding="async" src="/ges-osb.webp" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=900&q=80'" alt="OSB Fabrika Çatı GES" class="w-full h-full object-cover"><span class="absolute top-4 left-4 bg-white/95 text-[#F35A22] px-3 py-1 rounded-full text-[11px] font-extrabold shadow">OSB & SANAYİ TESİSLERİ</span></div>
                             <div class="p-7 space-y-3 flex-1 flex flex-col justify-between"><div><h3 class="text-xl font-extrabold text-[#3A4146]">2. OSB & Fabrika Çatı Üstü Panel Temizliği</h3><p class="text-xs text-slate-600 mt-2 leading-relaxed">Bursa OSB, NOSAB, DOSAB ve Hasanağa sanayi bölgelerindeki fabrika çatılarında ağır is ve partikül temizliği.</p></div><div class="pt-3 border-t flex justify-between text-xs font-bold text-[#1E9CB4]"><span>✓ İSG Belgeli Ekip</span><a href="#ges-form" class="text-[#F35A22]">Teklif İste →</a></div></div>
                         </div>
                         <div class="bg-white rounded-[28px] border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
-                            <div class="relative h-64 overflow-hidden"><img src="endustriyel-tesis.png" onerror="this.src='https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=900&q=80'" alt="Endüstriyel Tesis Çatı GES" class="w-full h-full object-cover"><span class="absolute top-4 left-4 bg-white/95 text-[#1E9CB4] px-3 py-1 rounded-full text-[11px] font-extrabold shadow">LOJİSTİK & DEPO ÇATILARI</span></div>
+                            <div class="relative h-64 overflow-hidden"><img loading="lazy" decoding="async" src="/ges-endustriyel.webp" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=900&q=80'" alt="Endüstriyel Tesis Çatı GES" class="w-full h-full object-cover"><span class="absolute top-4 left-4 bg-white/95 text-[#1E9CB4] px-3 py-1 rounded-full text-[11px] font-extrabold shadow">LOJİSTİK & DEPO ÇATILARI</span></div>
                             <div class="p-7 space-y-3 flex-1 flex flex-col justify-between"><div><h3 class="text-xl font-extrabold text-[#3A4146]">3. Endüstriyel Tesis & Geniş Çatı GES</h3><p class="text-xs text-slate-600 mt-2 leading-relaxed">Geniş açıklıklı sandviç panel çatılarda güvenli yürüyüş yolları üzerinden periyodik sözleşmeli bakım.</p></div><div class="pt-3 border-t flex justify-between text-xs font-bold text-[#1E9CB4]"><span>✓ Periyodik Raporlama</span><a href="#ges-form" class="text-[#F35A22]">Teklif İste →</a></div></div>
                         </div>
                         <div class="bg-white rounded-[28px] border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
-                            <div class="relative h-64 overflow-hidden"><img src="hotel.png" onerror="this.src='https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=80'" alt="Otel ve Ticari Bina GES" class="w-full h-full object-cover"><span class="absolute top-4 left-4 bg-white/95 text-[#F35A22] px-3 py-1 rounded-full text-[11px] font-extrabold shadow">OTEL, AVM & MÜSTAKİL ÇATILAR</span></div>
+                            <div class="relative h-64 overflow-hidden"><img loading="lazy" decoding="async" src="/ges-ticari.webp" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=80'" alt="Otel ve Ticari Bina GES" class="w-full h-full object-cover"><span class="absolute top-4 left-4 bg-white/95 text-[#F35A22] px-3 py-1 rounded-full text-[11px] font-extrabold shadow">OTEL, AVM & MÜSTAKİL ÇATILAR</span></div>
                             <div class="p-7 space-y-3 flex-1 flex flex-col justify-between"><div><h3 class="text-xl font-extrabold text-[#3A4146]">4. Otel, Turizm Tesisi & Müstakil Ev Çatıları</h3><p class="text-xs text-slate-600 mt-2 leading-relaxed">Oteller, plazalar, AVM'ler ve müstakil villa çatılarında misafirlerinizi rahatsız etmeden sessiz ve hızlı yıkama.</p></div><div class="pt-3 border-t flex justify-between text-xs font-bold text-[#1E9CB4]"><span>✓ Sessiz Operasyon</span><a href="#ges-form" class="text-[#F35A22]">Teklif İste →</a></div></div>
                         </div>
                     </div>
                 </section>
-<section class="ges-references" aria-labelledby="ges-referans-baslik"><h2 id="ges-referans-baslik">GES Panel Temizliği Referanslarımız</h2><ul class="reference-grid"><li class="reference-card"><div class="ref-logo"><img src="/ref-enerjisa.png" alt="Enerjisa logosu" width="160" height="110"></div><span>Enerjisa</span></li><li class="reference-card"><div class="ref-logo"><img src="/ref-gesan.png" alt="GESAN (Girişim Elektrik) logosu" width="160" height="110"></div><span>GESAN (Girişim Elektrik)</span></li><li class="reference-card"><div class="ref-logo"><img src="/ref-teknosa.png" alt="Teknosa logosu" width="160" height="110"></div><span>Teknosa</span></li><li class="reference-card"><div class="ref-logo"><img src="/ref-bim.png" alt="BİM logosu" width="160" height="110"></div><span>BİM</span></li><li class="reference-card"><div class="ref-logo"><img src="/ref-eczacibasi.png" alt="Eczacıbaşı logosu" width="160" height="110"></div><span>Eczacıbaşı</span></li><li class="reference-card"><div class="ref-logo"><img src="/ref-arcelormittal.jpg" alt="ArcelorMittal logosu" width="160" height="110"></div><span>ArcelorMittal</span></li><li class="reference-card"><div class="ref-logo"><img src="/ref-istanbul-enerji.png" alt="İstanbul Enerji logosu" width="160" height="110"></div><span>İstanbul Enerji</span></li><li class="reference-card"><div class="ref-logo ref-logo-dark"><img src="/ref-bantboru.png" alt="Bantboru logosu" width="160" height="110"></div><span>Bantboru</span></li><li class="reference-card"><div class="ref-logo"><img src="/ref-kahve-dunyasi.png" alt="Kahve Dünyası logosu" width="160" height="110"></div><span>Kahve Dünyası</span></li><li class="reference-card"><div class="ref-logo"><img src="/ref-rzk-celik.png" alt="RZK Çelik logosu" width="160" height="110"></div><span>RZK Çelik</span></li></ul></section>
+<section class="ges-references" aria-labelledby="ges-referans-baslik"><h2 id="ges-referans-baslik">GES Panel Temizliği Referanslarımız</h2><ul class="reference-grid"><li class="reference-card"><div class="ref-logo"><img loading="lazy" decoding="async" src="/ref-enerjisa.png" alt="Enerjisa logosu" width="160" height="110"></div><span>Enerjisa</span></li><li class="reference-card"><div class="ref-logo"><img loading="lazy" decoding="async" src="/ref-gesan.png" alt="GESAN (Girişim Elektrik) logosu" width="160" height="110"></div><span>GESAN (Girişim Elektrik)</span></li><li class="reference-card"><div class="ref-logo"><img loading="lazy" decoding="async" src="/ref-teknosa.png" alt="Teknosa logosu" width="160" height="110"></div><span>Teknosa</span></li><li class="reference-card"><div class="ref-logo"><img loading="lazy" decoding="async" src="/ref-bim.png" alt="BİM logosu" width="160" height="110"></div><span>BİM</span></li><li class="reference-card"><div class="ref-logo"><img loading="lazy" decoding="async" src="/ref-eczacibasi.png" alt="Eczacıbaşı logosu" width="160" height="110"></div><span>Eczacıbaşı</span></li><li class="reference-card"><div class="ref-logo"><img loading="lazy" decoding="async" src="/ref-arcelormittal.jpg" alt="ArcelorMittal logosu" width="160" height="110"></div><span>ArcelorMittal</span></li><li class="reference-card"><div class="ref-logo"><img loading="lazy" decoding="async" src="/ref-istanbul-enerji.png" alt="İstanbul Enerji logosu" width="160" height="110"></div><span>İstanbul Enerji</span></li><li class="reference-card"><div class="ref-logo ref-logo-dark"><img loading="lazy" decoding="async" src="/ref-bantboru.png" alt="Bantboru logosu" width="160" height="110"></div><span>Bantboru</span></li><li class="reference-card"><div class="ref-logo"><img loading="lazy" decoding="async" src="/ref-kahve-dunyasi.png" alt="Kahve Dünyası logosu" width="160" height="110"></div><span>Kahve Dünyası</span></li><li class="reference-card"><div class="ref-logo"><img loading="lazy" decoding="async" src="/ref-rzk-celik.png" alt="RZK Çelik logosu" width="160" height="110"></div><span>RZK Çelik</span></li></ul></section>
             </div>
 
             <!-- =========================================================== -->
@@ -361,7 +409,7 @@
                         <span class="px-3.5 py-1.5 rounded-full bg-white text-[#1E9CB4] border border-cyan-200 text-xs font-extrabold uppercase">🏢 KURUMSAL OFİS & PLAZA ÇÖZÜMLERİ</span>
                         <h2 class="text-3xl font-extrabold text-[#3A4146] leading-tight">İş Yerinizde <span class="text-[#1E9CB4]">Kurumsal Hijyen Standardı</span></h2>
                         <p class="text-sm text-slate-600 leading-relaxed">Ofis, plaza katı, klinik ve mağazalarınız için mesai dışı veya hafta sonu kesintisiz, faturalı ve periyodik temizlik hizmeti sunuyoruz.</p>
-                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="Kurumsal Ofis Temizliği" class="w-full h-56 object-cover rounded-2xl border border-slate-200 shadow-sm">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="Kurumsal Ofis Temizliği" class="w-full h-56 object-cover rounded-2xl border border-slate-200 shadow-sm">
                     </div>
 
                     <div class="lg:col-span-7 bg-white rounded-[32px] border-2 border-slate-200 p-8 shadow-lg space-y-5">
@@ -399,8 +447,8 @@
 
                         <!-- 1. Görsel: Otel ve Etkinlikler İçin Kusursuz Beyazlık -->
                         <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-md group">
-                            <img src="Otel ve Etkinlikler İçin Kusursuz Beyazlık.png" 
-                                 onerror="this.src='https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80'" 
+                            <img loading="lazy" decoding="async" src="/tekstil-otel.webp" 
+                                 onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80'" 
                                  alt="Otel, Restoran ve Etkinlikler İçin Kusursuz Beyazlık Asistan Temizlik" 
                                  class="w-full h-72 lg:h-80 object-cover group-hover:scale-105 transition duration-700">
                             <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-xl border border-slate-200 flex items-center justify-between shadow-lg">
@@ -426,7 +474,7 @@
 
                             <form onsubmit="submitCorpTextileForm(event)" class="space-y-3.5">
                                 <div>
-                                    <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1">İşletme Türünüz</label>
+                                    <label for="texIsletmeTuru" class="block text-xs font-extrabold uppercase text-slate-500 mb-1">İşletme Türünüz</label>
                                     <select id="texIsletmeTuru" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-[#3A4146] focus:outline-none focus:border-[#1E9CB4]">
                                         <option value="Otel / Butik Otel / Apart">Otel / Butik Otel / Apart</option>
                                         <option value="Restoran / Kafe / Bistro">Restoran / Kafe / Bistro</option>
@@ -437,7 +485,7 @@
                                 </div>
 
                                 <div>
-                                    <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Hizmet Periyodu</label>
+                                    <label for="texPeriyot" class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Hizmet Periyodu</label>
                                     <select id="texPeriyot" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-[#3A4146] focus:outline-none focus:border-[#1E9CB4]">
                                         <option value="Düzenli Haftalık / Günlük Alım-Teslim">Düzenli Haftalık / Günlük Alım-Teslim</option>
                                         <option value="Etkinlik / Düğün Bazlı (Hafta Sonu)">Etkinlik / Düğün Bazlı (Hafta Sonu)</option>
@@ -446,12 +494,12 @@
                                 </div>
 
                                 <div>
-                                    <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1">İşletme Adı & Lokasyon (Bursa)</label>
+                                    <label for="texLokasyon" class="block text-xs font-extrabold uppercase text-slate-500 mb-1">İşletme Adı & Lokasyon (Bursa)</label>
                                     <input type="text" id="texLokasyon" required placeholder="Örn: Nilüfer / FSM Bulvarı / Bademli / Uludağ" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-[#3A4146] focus:outline-none focus:border-[#1E9CB4]">
                                 </div>
 
                                 <div>
-                                    <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Tahmini Adet veya Kg Bilgisi (Opsiyonel)</label>
+                                    <label for="texHacim" class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Tahmini Adet veya Kg Bilgisi (Opsiyonel)</label>
                                     <input type="text" id="texHacim" placeholder="Örn: Haftalık 150 masa örtüsü, 80 nevresim takımı..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-[#3A4146] focus:outline-none focus:border-[#1E9CB4]">
                                 </div>
 
@@ -501,8 +549,8 @@
                 <!-- 3. BÖLÜM: ENDÜSTRİYEL ÇAMAŞIRHANE PARKURU (2. GÖRSEL: Asistan Temizlik Çamaşırhanesi-1.png) -->
                 <section class="bg-slate-50 rounded-[32px] border border-slate-200 p-6 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-6 rounded-2xl overflow-hidden shadow-lg border border-slate-200 group">
-                        <img src="Asistan Temizlik Çamaşırhanesi-1.png" 
-                             onerror="this.src='https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=1000&q=80'" 
+                        <img loading="lazy" decoding="async" src="/tekstil-camasirhane.webp" 
+                             onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=1000&q=80'" 
                              alt="Asistan Temizlik Endüstriyel Çamaşırhane ve Silindir Ütü Parkuru" 
                              class="w-full h-80 lg:h-96 object-cover group-hover:scale-105 transition duration-700">
                     </div>
@@ -610,14 +658,14 @@
                         <h3 class="text-xl font-extrabold text-slate-900">Doğuşpark Siteleri Girişi & Harita Konumu</h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div class="relative rounded-2xl overflow-hidden bg-slate-900 h-72">
-                                <img id="corpDogusparkImg" style="display:none" onerror="this.style.display='none'; document.getElementById('corpImgFallbackBox').classList.remove('hidden');" alt="Doğuşpark" class="w-full h-full object-cover">
+                                <img loading="lazy" decoding="async" id="corpDogusparkImg" style="display:none" onerror="this.style.display='none'; document.getElementById('corpImgFallbackBox').classList.remove('hidden');" alt="Doğuşpark" class="w-full h-full object-cover">
                                 <div id="corpImgFallbackBox" class="absolute inset-0 bg-slate-900 p-6 flex flex-col items-center justify-center text-center text-white space-y-3">
                                     <span class="text-3xl">🏘️</span>
                                     <label class="cursor-pointer bg-[#F35A22] text-white px-4 py-2 rounded-xl font-extrabold text-xs">📷 Site Fotoğrafını Seç<input type="file" accept="image/*" class="hidden" onchange="loadLocalCorpSiteImg(event)"></label>
                                 </div>
                             </div>
                             <div class="rounded-2xl overflow-hidden border h-72">
-                                <iframe src="https://maps.google.com/maps?q=Esentepe%20Mahallesi%20Baytar%20Sokak%20Do%C4%9Fu%C5%9Fpark%20Sitesi%20Nil%C3%BCfer%20Bursa&t=&z=16&ie=UTF8&iwloc=&output=embed" class="w-full h-full border-0" loading="lazy"></iframe>
+                                <iframe title="Asistan Temizlik konumu" src="https://maps.google.com/maps?q=Esentepe%20Mahallesi%20Baytar%20Sokak%20Do%C4%9Fu%C5%9Fpark%20Sitesi%20Nil%C3%BCfer%20Bursa&t=&z=16&ie=UTF8&iwloc=&output=embed" class="w-full h-full border-0" loading="lazy"></iframe>
                             </div>
                         </div>
                     </div>
@@ -632,9 +680,9 @@
     <!-- ========================================================================= -->
     <div id="portal-bireysel" class="hidden bg-[#F4F7F9]">
         
-        <header class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-            <div class="max-w-[1520px] mx-auto px-4 lg:px-6 h-20 flex items-center justify-between gap-2">
-                <div onclick="goToGateway()" class="flex flex-col cursor-pointer shrink-0 group">
+        <header class="portal-header fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+            <div class="max-w-[1520px] mx-auto px-4 lg:px-6 portal-header-row h-20 flex items-center justify-between gap-2">
+                <div onclick="goToGateway()" class="portal-brand flex flex-col cursor-pointer shrink-0 group">
                     <div class="flex items-center">
                         <span class="text-2xl lg:text-[26px] font-extrabold tracking-tight text-slate-900">as</span>
                         <span class="text-2xl lg:text-[26px] font-extrabold tracking-tight text-[#1E9CB4]">i</span>
@@ -655,7 +703,7 @@
                     <button onclick="switchMainView('home'); selectRoom('kitchen')" id="tabBtn-kitchen" class="px-3.5 py-2 rounded-full text-[11px] font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5">🪟 Ev Temizliği (Mutfak & Camlar)</button>
                 </div>
 
-                <div class="flex items-center gap-1.5 lg:gap-2">
+                <div class="portal-actions flex items-center gap-1.5 lg:gap-2">
                     <button onclick="enterPortal('kurumsal')" class="px-3 py-2 rounded-full text-[11px] font-extrabold bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-700 transition">🏢 Kurumsal'a Geç</button>
                     <button onclick="switchMainView('home')" id="navBtn-home" class="hidden px-3 py-2 rounded-full text-xs font-extrabold bg-[#1E9CB4] text-white hover:bg-cyan-700 transition items-center gap-1">🏠 Ev Turu</button>
                     <button onclick="toggleKabusMode()" id="kabusToggleBtn" class="hidden lg:flex items-center gap-1 px-3 py-2 rounded-full text-[11px] font-extrabold bg-orange-50 text-[#F35A22] border border-orange-200 hover:bg-orange-100 transition">🔥 <span id="kabusBtnText">Kabus Modu: Açık</span></button>
@@ -677,7 +725,7 @@
                 </div>
 
                 <div id="standardRoomStage" class="relative rounded-[32px] overflow-hidden shadow-2xl border-4 border-white bg-slate-900 min-h-[620px] lg:min-h-[670px] flex items-center">
-                    <img id="sceneBgImg" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=80" alt="Oda" class="absolute inset-0 w-full h-full object-cover transition-all duration-700">
+                    <img loading="lazy" decoding="async" id="sceneBgImg" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=80" alt="Oda" class="absolute inset-0 w-full h-full object-cover transition-all duration-700">
                     <div class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-slate-900/20 lg:via-white/40"></div>
                     <div class="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 lg:p-12 items-center">
                         <div class="lg:col-span-5 bg-white/95 backdrop-blur-md p-7 lg:p-8 rounded-[28px] shadow-xl border border-slate-100 space-y-4">
@@ -706,7 +754,7 @@
                 </div>
 
                 <div id="closetRoomStage" class="hidden relative rounded-[32px] overflow-hidden shadow-2xl border-4 border-white bg-slate-900 min-h-[650px] p-6 lg:p-10 flex flex-col justify-between">
-                    <img src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=1800&q=80" alt="Gardırop" class="absolute inset-0 w-full h-full object-cover opacity-35">
+                    <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=1800&q=80" alt="Gardırop" class="absolute inset-0 w-full h-full object-cover opacity-35">
                     <div class="absolute inset-0 bg-gradient-to-b from-slate-950/90 via-slate-900/80 to-slate-950/95"></div>
                     <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/15 pb-5">
                         <div class="space-y-1">
@@ -790,14 +838,14 @@
                         <h3 class="text-xl font-extrabold text-slate-900">Doğuşpark Siteleri Girişi & Harita Konumu</h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div class="relative rounded-2xl overflow-hidden bg-slate-900 h-72">
-                                <img id="dogusparkImg" style="display:none" onerror="this.style.display='none'; document.getElementById('imgFallbackBox').classList.remove('hidden');" alt="Doğuşpark" class="w-full h-full object-cover">
+                                <img loading="lazy" decoding="async" id="dogusparkImg" style="display:none" onerror="this.style.display='none'; document.getElementById('imgFallbackBox').classList.remove('hidden');" alt="Doğuşpark" class="w-full h-full object-cover">
                                 <div id="imgFallbackBox" class="absolute inset-0 bg-slate-900 p-6 flex flex-col items-center justify-center text-center text-white space-y-3">
                                     <span class="text-3xl">🏘️</span>
                                     <label class="cursor-pointer bg-[#F35A22] text-white px-4 py-2 rounded-xl font-extrabold text-xs">📷 Site Fotoğrafını Seç<input type="file" accept="image/*" class="hidden" onchange="loadLocalSiteImg(event)"></label>
                                 </div>
                             </div>
                             <div class="rounded-2xl overflow-hidden border h-72">
-                                <iframe src="https://maps.google.com/maps?q=Esentepe%20Mahallesi%20Baytar%20Sokak%20Do%C4%9Fu%C5%9Fpark%20Sitesi%20Nil%C3%BCfer%20Bursa&t=&z=16&ie=UTF8&iwloc=&output=embed" class="w-full h-full border-0" loading="lazy"></iframe>
+                                <iframe title="Asistan Temizlik konumu" src="https://maps.google.com/maps?q=Esentepe%20Mahallesi%20Baytar%20Sokak%20Do%C4%9Fu%C5%9Fpark%20Sitesi%20Nil%C3%BCfer%20Bursa&t=&z=16&ie=UTF8&iwloc=&output=embed" class="w-full h-full border-0" loading="lazy"></iframe>
                             </div>
                         </div>
                     </div>
@@ -825,7 +873,7 @@
     <div id="carpetDrawer" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden justify-end">
         <div class="bg-white w-full max-w-xl h-full shadow-2xl p-6 lg:p-8 flex flex-col justify-between overflow-y-auto">
             <div class="space-y-6">
-                <div class="flex items-center justify-between border-b pb-4"><h3 class="text-xl font-extrabold">Halı & Perde Teklif Oluşturucu</h3><button onclick="closeDrawers()" class="w-9 h-9 rounded-full bg-slate-100 font-extrabold">✕</button></div>
+                <div class="flex items-center justify-between border-b pb-4"><h3 class="text-xl font-extrabold">Halı & Perde Teklif Oluşturucu</h3><button onclick="closeDrawers()" aria-label="Kapat" class="shrink-0 w-9 h-9 rounded-full bg-slate-100 font-extrabold">✕</button></div>
                 <div class="flex items-center justify-between bg-slate-50 border p-4 rounded-2xl">
                     <button onclick="prevCarpetType()" class="w-10 h-10 bg-white border font-extrabold rounded-xl">‹</button>
                     <div class="text-center"><span class="text-base font-extrabold block" id="carpetTypeName">Makine Halısı</span><span class="text-xs font-bold text-[#1E9CB4]" id="carpetTypeRate">Özel Fiyat Teklifi</span></div>
@@ -833,7 +881,7 @@
                 </div>
                 <div class="flex items-center gap-3">
                     <button onclick="adjustSqm(-1)" class="w-12 h-12 bg-slate-100 font-extrabold rounded-xl">−</button>
-                    <input type="number" id="sqmInput" value="6" min="1" oninput="updateCarpetCalc()" class="w-full text-center bg-slate-50 border rounded-2xl py-3 text-xl font-extrabold">
+                    <input type="number" id="sqmInput" aria-label="Halı metrekare" value="6" min="1" oninput="updateCarpetCalc()" class="w-full text-center bg-slate-50 border rounded-2xl py-3 text-xl font-extrabold">
                     <button onclick="adjustSqm(1)" class="w-12 h-12 bg-slate-100 font-extrabold rounded-xl">+</button>
                 </div>
                 <div class="grid grid-cols-5 gap-2">
@@ -854,7 +902,7 @@
             <div class="space-y-5">
                 <div class="flex items-center justify-between border-b pb-4">
                     <div><span class="text-[11px] font-extrabold uppercase text-[#1E9CB4]">Kişiselleştirilmiş Konut Planı</span><h3 class="text-xl font-extrabold">🪟 Detaylı Ev Temizliği Sihirbazı</h3></div>
-                    <button onclick="closeDrawers()" class="w-9 h-9 rounded-full bg-slate-100 font-extrabold">✕</button>
+                    <button onclick="closeDrawers()" aria-label="Kapat" class="shrink-0 w-9 h-9 rounded-full bg-slate-100 font-extrabold">✕</button>
                 </div>
                 <div class="space-y-4">
                     <div><label class="text-xs font-extrabold uppercase text-slate-500">1. Oda Sayısı</label><div class="grid grid-cols-5 gap-2 mt-1"><button onclick="selectWizardOpt('evOda', '1+1 Daire')" class="wiz-evOda py-2.5 rounded-xl border text-xs font-bold">1+1</button><button onclick="selectWizardOpt('evOda', '2+1 Daire')" class="wiz-evOda py-2.5 rounded-xl border-2 border-[#1E9CB4] bg-cyan-50 text-xs font-extrabold text-[#1E9CB4]">2+1</button><button onclick="selectWizardOpt('evOda', '3+1 Daire')" class="wiz-evOda py-2.5 rounded-xl border text-xs font-bold">3+1</button><button onclick="selectWizardOpt('evOda', '4+1 Daire')" class="wiz-evOda py-2.5 rounded-xl border text-xs font-bold">4+1</button><button onclick="selectWizardOpt('evOda', '5+1 / Villa')" class="wiz-evOda py-2.5 rounded-xl border text-xs font-bold">5+1+</button></div></div>
@@ -872,7 +920,7 @@
     <div id="serviceDrawer" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden justify-end">
         <div class="bg-white w-full max-w-lg h-full shadow-2xl p-6 lg:p-8 flex flex-col justify-between overflow-y-auto">
             <div class="space-y-6">
-                <div class="flex items-center justify-between border-b pb-4"><h3 class="text-xl font-extrabold">Hizmet Seç & Teklif İste</h3><button onclick="closeDrawers()" class="w-9 h-9 rounded-full bg-slate-100 font-extrabold">✕</button></div>
+                <div class="flex items-center justify-between border-b pb-4"><h3 class="text-xl font-extrabold">Hizmet Seç & Teklif İste</h3><button onclick="closeDrawers()" aria-label="Kapat" class="shrink-0 w-9 h-9 rounded-full bg-slate-100 font-extrabold">✕</button></div>
                 <div class="grid grid-cols-3 gap-2 bg-slate-100 p-1.5 rounded-2xl">
                     <button onclick="openServiceDrawer('koltuk')" id="srvTab-koltuk" class="py-2.5 rounded-xl text-xs font-extrabold">🛋️ Koltuk</button>
                     <button onclick="openServiceDrawer('utu')" id="srvTab-utu" class="py-2.5 rounded-xl text-xs font-extrabold">👔 Ütü</button>
