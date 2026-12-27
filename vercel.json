@@ -1,4 +1,28 @@
 {
+  "redirects": [
+    {
+      "source": "/kopya-kuru-temizleme",
+      "destination": "/bursa-kuru-temizleme/",
+      "permanent": true
+    },
+    {
+      "source": "/kopya-kuru-temizleme/",
+      "destination": "/bursa-kuru-temizleme/",
+      "permanent": true
+    },
+    {
+      "source": "/kopya-hali-yikama",
+      "destination": "/bursa-hali-yikama/",
+      "permanent": true
+    },
+    {
+      "source": "/kopya-hali-yikama/",
+      "destination": "/bursa-hali-yikama/",
+      "permanent": true
+    }
+  ],
   "cleanUrls": true,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "buildCommand": "mkdir -p site-v11 && unzip -q -o asistan-motion-v11.zip -d site-v11 && rm -f site-v11/vercel.json",
+  "outputDirectory": "site-v11"
 }
