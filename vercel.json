@@ -19,10 +19,20 @@
       "source": "/kopya-hali-yikama/",
       "destination": "/bursa-hali-yikama/",
       "permanent": true
+    },
+    {
+      "source": "/hizmetlerimiz",
+      "destination": "/#hizmetler",
+      "permanent": true
+    },
+    {
+      "source": "/hizmetlerimiz/",
+      "destination": "/#hizmetler",
+      "permanent": true
     }
   ],
   "cleanUrls": true,
   "trailingSlash": true,
-  "buildCommand": "mkdir -p site-v11 && unzip -q -o asistan-motion-v11.zip -d site-v11 && rm -f site-v11/vercel.json",
-  "outputDirectory": "site-v11"
+  "buildCommand": "mkdir -p site-v12 && unzip -q -o asistan-motion-v12.zip -d site-v12 && rm -f site-v12/vercel.json",
+  "outputDirectory": "site-v12"
 }
